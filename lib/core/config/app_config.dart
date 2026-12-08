@@ -9,4 +9,8 @@ class AppConfig {
     'WORKSTATION',
     defaultValue: 'webclient',
   );
+
+  /// الكاشير بيشتغل من غير لوجين لحد ما نقرر شكل الدخول على الـ iPad.
+  /// `--dart-define=REQUIRE_LOGIN=true` بيرجّع شاشة اللوجين.
+  static const bool requireLogin = bool.fromEnvironment('REQUIRE_LOGIN');
 }

@@ -1,39 +1,107 @@
 {
   "@@locale": "ar",
-
-  "appTitle": "قهوة صوفا",
-
   "loginTitle": "تسجيل الدخول",
   "loginUsername": "اسم المستخدم",
   "loginPassword": "كلمة المرور",
   "loginSubmit": "دخول",
   "loginUsernameRequired": "اكتب اسم المستخدم",
   "loginPasswordRequired": "اكتب كلمة المرور",
-
   "homeGreeting": "أهلاً، {name}",
   "@homeGreeting": {
     "description": "ترحيب فوق بيانات الجلسة في الشاشة الرئيسية",
     "placeholders": {
-      "name": { "type": "String", "example": "SYSADMIN" }
+      "name": {
+        "type": "String",
+        "example": "SYSADMIN"
+      }
     }
   },
-
   "homeTitle": "الرئيسية",
   "homeLogout": "خروج",
   "homeCompany": "الشركة",
   "homeBranch": "الفرع",
   "homeCurrency": "العملة",
   "homeSessionId": "رقم الجلسة",
-
   "commonRetry": "حاول تاني",
   "commonOffline": "مفيش اتصال بالإنترنت",
-
   "errorOffline": "مفيش اتصال بالإنترنت، اتأكد من الشبكة",
   "errorNetwork": "في مشكلة في الاتصال بالسيرفر",
   "errorSessionExpired": "انتهت الجلسة، سجّل دخول تاني",
   "errorInvalidCredentials": "اسم المستخدم أو كلمة المرور غير صحيحة",
   "errorServer": "حصل خطأ من السيرفر",
   "errorUnexpected": "حصل خطأ غير متوقع",
-  "test": "تجريبي"
-
+  "test": "تجريبي",
+  "themeDay": "نهار هادي",
+  "themeNight": "ليل هادي",
+  "posCurrentOrder": "الطلب الحالي",
+  "posOrderEmpty": "الطلب فاضي",
+  "posOrderEmptyHint": "دوس على أي صنف من المنيو عشان يتضاف",
+  "posItemCount": "{count, plural, =0{مفيش أصناف} =1{صنف واحد} =2{صنفين} few{{count} أصناف} other{{count} صنف}}",
+  "@posItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "posSubtotal": "الإجمالي الفرعي",
+  "posService": "خدمة {percent}٪",
+  "@posService": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "posVat": "ضريبة القيمة المضافة {percent}٪",
+  "@posVat": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "posTotal": "الإجمالي",
+  "posPay": "ادفع",
+  "posHold": "تعليق",
+  "posClear": "مسح",
+  "posClearConfirmTitle": "نمسح الطلب؟",
+  "posClearConfirmBody": "كل الأصناف هتتشال من الطلب الحالي.",
+  "posCancel": "إلغاء",
+  "posHeldOrders": "الطلبات المعلّقة",
+  "posHeldEmpty": "مفيش طلبات معلّقة",
+  "posResume": "كمّل الطلب",
+  "posDiscard": "حذف",
+  "posOrderHeld": "الطلب اتعلّق — تقدر ترجعله من الطلبات المعلّقة",
+  "posPaymentTitle": "الدفع",
+  "posCash": "كاش",
+  "posCard": "كارت",
+  "posReceived": "المبلغ المستلم",
+  "posChange": "الباقي",
+  "posExact": "بالظبط",
+  "posConfirmPayment": "تأكيد الدفع",
+  "posAmountTooLow": "المبلغ أقل من الإجمالي",
+  "posCardHint": "مرّر الكارت على الماكينة، وبعد ما تتم أكّد هنا.",
+  "posPaidMessage": "اتدفع طلب رقم {number}",
+  "@posPaidMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "posPaidWithChange": "اتدفع طلب رقم {number} — الباقي {change}",
+  "@posPaidWithChange": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "posCurrency": "ج.م",
+  "posMenuEmpty": "مفيش أصناف في القسم ده",
+  "posMenuError": "مقدرناش نحمّل المنيو"
 }
