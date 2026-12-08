@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../../core/network/failures.dart';
+import '../../domain/entities/category.dart';
 import '../../domain/entities/menu.dart';
 import '../../domain/entities/product.dart';
 
@@ -17,14 +18,28 @@ class MenuLoading extends MenuState {
 
 class MenuLoaded extends MenuState {
   final Menu menu;
-  final String selectedCategoryId;
 
-  const MenuLoaded({required this.menu, required this.selectedCategoryId});
+  /// null = بنعرض شبكة الأقسام.
+  final String? categoryId;
+  final String query;
 
-  List<Product> get visibleProducts => menu.productsIn(selectedCategoryId);
+  const MenuLoaded({required this.menu, this.categoryId, this.query = ''});
+
+  bool get isSearching => query.trim().isNotEmpty;
+
+  bool get showsCategories => !isSearching && categoryId == null;
+
+  Category? get category =>
+      menu.categories.where((c) => c.id == categoryId).firstOrNull;
+
+  List<Product> get visibleProducts {
+    if (isSearching) return menu.search(query);
+    final id = categoryId;
+    return id == null ? const [] : menu.productsIn(id);
+  }
 
   @override
-  List<Object?> get props => [menu, selectedCategoryId];
+  List<Object?> get props => [menu, categoryId, query];
 }
 
 class MenuError extends MenuState {

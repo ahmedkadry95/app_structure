@@ -5,12 +5,14 @@ import 'core/config/app_env.dart';
 import 'core/di/injection.dart';
 import 'core/locale/locale_cubit.dart';
 import 'core/network/token_store.dart';
+import 'core/storage/company_store.dart';
 import 'core/router/app_router.dart';
 import 'core/config/app_brand.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
 import 'core/widgets/offline_banner.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
+import 'features/auth/presentation/cubit/company_cubit.dart';
 import 'l10n/app_localizations.dart';
 
 class App extends StatefulWidget {
@@ -21,7 +23,7 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  late final _router = createRouter(sl<TokenStore>());
+  late final _router = createRouter(sl<TokenStore>(), sl<CompanyStore>());
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +32,7 @@ class _AppState extends State<App> {
         BlocProvider(create: (_) => sl<LocaleCubit>()),
         BlocProvider(create: (_) => sl<ThemeCubit>()),
         BlocProvider(create: (_) => sl<AuthCubit>()),
+        BlocProvider(create: (_) => sl<CompanyCubit>()),
       ],
       child: Builder(
         builder: (context) => MaterialApp.router(

@@ -27,13 +27,12 @@
   "errorOffline": "مفيش اتصال بالإنترنت، اتأكد من الشبكة",
   "errorNetwork": "في مشكلة في الاتصال بالسيرفر",
   "errorSessionExpired": "انتهت الجلسة، سجّل دخول تاني",
-  "errorInvalidCredentials": "اسم المستخدم أو كلمة المرور غير صحيحة",
+  "errorInvalidCredentials": "كود الشركة أو اسم المستخدم أو كلمة المرور غير صحيحة",
   "errorServer": "حصل خطأ من السيرفر",
   "errorUnexpected": "حصل خطأ غير متوقع",
   "test": "تجريبي",
   "themeDay": "نهار هادي",
   "themeNight": "ليل هادي",
-  "posCurrentOrder": "الطلب الحالي",
   "posOrderEmpty": "الطلب فاضي",
   "posOrderEmptyHint": "دوس على أي صنف من المنيو عشان يتضاف",
   "posItemCount": "{count, plural, =0{مفيش أصناف} =1{صنف واحد} =2{صنفين} few{{count} أصناف} other{{count} صنف}}",
@@ -62,7 +61,7 @@
     }
   },
   "posTotal": "الإجمالي",
-  "posPay": "ادفع",
+  "posPay": "الدفع",
   "posHold": "تعليق",
   "posClear": "مسح",
   "posClearConfirmTitle": "نمسح الطلب؟",
@@ -72,16 +71,9 @@
   "posHeldEmpty": "مفيش طلبات معلّقة",
   "posResume": "كمّل الطلب",
   "posDiscard": "حذف",
-  "posOrderHeld": "الطلب اتعلّق — تقدر ترجعله من الطلبات المعلّقة",
+  "posOrderHeld": "الطلب اتعلّق — تلاقيه في تبويب الطلبات",
   "posPaymentTitle": "الدفع",
-  "posCash": "كاش",
-  "posCard": "كارت",
-  "posReceived": "المبلغ المستلم",
   "posChange": "الباقي",
-  "posExact": "بالظبط",
-  "posConfirmPayment": "تأكيد الدفع",
-  "posAmountTooLow": "المبلغ أقل من الإجمالي",
-  "posCardHint": "مرّر الكارت على الماكينة، وبعد ما تتم أكّد هنا.",
   "posPaidMessage": "اتدفع طلب رقم {number}",
   "@posPaidMessage": {
     "placeholders": {
@@ -103,5 +95,182 @@
   },
   "posCurrency": "ج.م",
   "posMenuEmpty": "مفيش أصناف في القسم ده",
-  "posMenuError": "مقدرناش نحمّل المنيو"
+  "posMenuError": "مقدرناش نحمّل المنيو",
+  "navMenu": "القائمة",
+  "navPos": "نقطة البيع",
+  "navTables": "الطاولات",
+  "navOrders": "الطلبات",
+  "navAppearance": "المظهر",
+  "navLanguage": "اللغة",
+  "posSearchHint": "ابحث باسم الصنف أو الكود",
+  "posCategories": "الأقسام",
+  "posSearchResults": "نتايج البحث ({count})",
+  "@posSearchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "posNewOrder": "طلب جديد",
+  "posChooseType": "اختار نوع الطلب عشان نبدأ",
+  "posTypeTakeaway": "تيك أواي",
+  "posTypeDineIn": "صالة",
+  "posTypeDelivery": "توصيل",
+  "posTypeTakeawayHint": "الزبون هياخد الطلب معاه",
+  "posTypeDineInHint": "على ترابيزة في المكان — عليه خدمة",
+  "posTypeDeliveryHint": "يتوصّل لعنوان العميل",
+  "posOrderNumber": "طلب \u2066#{number}\u2069",
+  "@posOrderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "posCustomerSearch": "بحث عميل",
+  "posAddCustomer": "عميل جديد",
+  "posRemoveCustomer": "شيل العميل",
+  "posPayAmount": "الدفع · {amount}",
+  "@posPayAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "posBasePrice": "السعر الأساسي",
+  "posQuantity": "الكمية",
+  "posNotes": "ملاحظات التحضير",
+  "posNotesHint": "مثلاً: من غير بصل، سكر خفيف",
+  "posSaveWithPrice": "حفظ · {price}",
+  "@posSaveWithPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "posDeleteItem": "حذف الصنف",
+  "posClose": "قفل",
+  "posCustomerSearchHint": "اسم العميل أو رقم الموبايل",
+  "posNoCustomers": "مفيش عملاء بالبحث ده",
+  "posCustomerFullName": "الاسم بالكامل",
+  "posCustomerPhone": "رقم الموبايل",
+  "posCustomerBirthday": "عيد الميلاد",
+  "posCustomerAnniversary": "ذكرى سنوية",
+  "posCustomerAddress": "العنوان",
+  "posCustomerNotes": "ملاحظات",
+  "posOptional": "اختياري",
+  "posStepOf": "خطوة {step} من {total}",
+  "@posStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "posNext": "التالي",
+  "posBack": "رجوع",
+  "posSave": "حفظ",
+  "posNameRequired": "اكتب اسم العميل",
+  "posPhoneInvalid": "رقم الموبايل لازم يبقى 10 أرقام ويبدأ بـ 1",
+  "posPaid": "المدفوع",
+  "posRemaining": "المتبقي",
+  "posPaymentMethod": "طريقة الدفع",
+  "posAmount": "المبلغ",
+  "posFullAmount": "المبلغ كله",
+  "posAddPayment": "إضافة {amount} · {method}",
+  "@posAddPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "posPayments": "الدفعات",
+  "posNoPayments": "لسه مفيش دفعات",
+  "posBackToOrder": "رجوع للطلب",
+  "posCompleteOrder": "قفل الطلب",
+  "posRemainingAmount": "المتبقي {amount}",
+  "@posRemainingAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "posChangeDue": "الباقي للزبون {amount}",
+  "@posChangeDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "posOverpayNonCash": "المبلغ أكبر من المتبقي — الكاش بس اللي بيرجّع باقي",
+  "posOrderSummary": "ملخص الطلب",
+  "posCompletedOrders": "الطلبات المدفوعة",
+  "posNoCompleted": "لسه مفيش طلبات اتدفعت في الوردية دي",
+  "posNoOrders": "مفيش طلبات لسه",
+  "posNoOrdersHint": "الطلبات المعلّقة والمدفوعة هتظهر هنا",
+  "loginWelcome": "أهلاً بيك",
+  "loginSubtitle": "سجّل دخولك عشان تبدأ الوردية",
+  "loginTagline": "نقطة بيع هادية وسريعة لمطعمك",
+  "loginFeatureMenu": "منيو بالأقسام والإضافات",
+  "loginFeaturePayments": "دفع مقسّم على كذا طريقة",
+  "loginFeatureCustomers": "عملاء وعناوين للتوصيل",
+  "loginCompany": "كود الشركة",
+  "loginCompanyRequired": "اكتب كود الشركة",
+  "errorConflict": "حد تاني عدّل نفس الطلب — حمّله تاني",
+  "posCardNetwork": "شبكة الكارت",
+  "posReference": "رقم العملية",
+  "posTableNumber": "ترابيزة \u2066{number}\u2069",
+  "@posTableNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "posPickTable": "اختار ترابيزة",
+  "posChooseTable": "اختار الترابيزة",
+  "posRefresh": "تحديث",
+  "posNoTables": "مفيش ترابيزات متسجلة للفرع ده",
+  "posTableFree": "فاضية",
+  "posTableBusy": "مشغولة",
+  "posTableReserved": "محجوزة",
+  "posTableBlocked": "مقفولة",
+  "posServiceLabel": "الخدمة",
+  "posVatLabel": "الضريبة",
+  "posDeliveryFee": "التوصيل",
+  "posTaxAtPayment": "الخدمة والضريبة بتتحسب عند الدفع",
+  "posNeedsCustomer": "الدليفري محتاج عميل بعنوان — اختار العميل الأول",
+  "posRetryHint": "اتأكد إن السيرفر شغال وجرّب تاني",
+  "shiftOpenTitle": "افتح الوردية",
+  "shiftOpenHint": "مفيش وردية مفتوحة على الفرع. اختار الجهاز واكتب العهدة اللي في الدرج.",
+  "shiftTerminal": "الجهاز",
+  "shiftNoTerminals": "مفيش أجهزة كاشير متسجلة للفرع",
+  "shiftOpeningFloat": "العهدة (جنيه)",
+  "shiftOpeningFloatHint": "الفلوس اللي في الدرج أول الوردية",
+  "shiftNoPermission": "حسابك مش مسموح له يفتح وردية — كلّم المدير",
+  "shiftOpenAction": "افتح الوردية",
+  "companyTitle": "سجّل كود الشركة",
+  "companySubtitle": "اكتب كود الشركة اللي وصلك من إيصال. الجهاز بيسأل عليه مرة واحدة بس.",
+  "companyContinue": "متابعة",
+  "companyChange": "تغيير الكود",
+  "passwordChangeTitle": "غيّر كلمة المرور",
+  "passwordChangeSubtitle": "دخلت بكلمة مرور مؤقتة. اختار كلمة مرور جديدة قبل ما تبدأ.",
+  "passwordCurrent": "كلمة المرور المؤقتة",
+  "passwordNew": "كلمة المرور الجديدة",
+  "passwordConfirm": "أكّد كلمة المرور الجديدة",
+  "passwordRule": "10 حروف على الأقل، فيها حروف وأرقام",
+  "passwordMismatch": "كلمتين المرور مش زي بعض",
+  "passwordSave": "حفظ ومتابعة"
 }

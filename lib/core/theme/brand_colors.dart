@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// ألوان البراند — منقولة حرفياً من `branding/theme/wasl-tokens.json`.
+/// ألوان البراند — منقولة حرفياً من `branding/theme/eesal-tokens.json`.
 ///
 /// "نهار هادي" للفاتح و"ليل هادي" للغامق. ممنوع أبيض صافي أو أسود صافي.
 @immutable

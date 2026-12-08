@@ -17,19 +17,13 @@ void main() {
       );
     });
 
-    test('الإنتاج على الدومين الحقيقي', () {
-      expect(AppEnv.production.baseUrl, 'https://qahwa-sofa.com/api');
+    test('التجريبي على RestaurantSystem2 المحلي (api-http)', () {
+      expect(AppEnv.staging.baseUrl, 'http://localhost:5105/api/v1');
     });
 
-    test('التجريبي مش على دومين الإنتاج', () {
-      expect(AppEnv.staging.baseUrl, contains('staging'));
-      expect(AppEnv.staging.baseUrl, isNot(contains('://qahwa-sofa.com')));
-    });
-
-    test('كل الـ URLs عبر HTTPS', () {
-      for (final env in AppEnv.values) {
-        expect(env.baseUrl, startsWith('https://'), reason: env.name);
-      }
+    test('الإنتاج عبر HTTPS وعلى نفس مسار الـ API', () {
+      expect(AppEnv.production.baseUrl, startsWith('https://'));
+      expect(AppEnv.production.baseUrl, endsWith('/api/v1'));
     });
   });
 

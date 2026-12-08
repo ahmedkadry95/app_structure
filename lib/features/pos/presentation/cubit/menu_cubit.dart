@@ -14,20 +14,22 @@ class MenuCubit extends Cubit<MenuState> {
     if (isClosed) return;
     emit(
       result.when(
-        success: (menu) => MenuLoaded(
-          menu: menu,
-          selectedCategoryId: menu.categories.isEmpty
-              ? ''
-              : menu.categories.first.id,
-        ),
+        success: (menu) => MenuLoaded(menu: menu),
         failure: MenuError.new,
       ),
     );
   }
 
-  void selectCategory(String categoryId) {
-    final current = state;
-    if (current is! MenuLoaded) return;
-    emit(MenuLoaded(menu: current.menu, selectedCategoryId: categoryId));
+  /// [categoryId] = null يرجّع لشبكة الأقسام.
+  void selectCategory(String? categoryId) {
+    final s = state;
+    if (s is! MenuLoaded) return;
+    emit(MenuLoaded(menu: s.menu, categoryId: categoryId));
+  }
+
+  void search(String query) {
+    final s = state;
+    if (s is! MenuLoaded) return;
+    emit(MenuLoaded(menu: s.menu, categoryId: s.categoryId, query: query));
   }
 }

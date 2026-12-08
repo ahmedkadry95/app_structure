@@ -5,7 +5,7 @@ import '../logging/app_logger.dart';
 import '../logging/interceptors/redacted_dio_logger.dart';
 import 'interceptors/auth_interceptor.dart';
 import 'interceptors/connectivity_interceptor.dart';
-import 'interceptors/session_expired_interceptor.dart';
+import 'interceptors/token_refresh_interceptor.dart';
 import 'network_info.dart';
 import 'token_store.dart';
 
@@ -21,15 +21,15 @@ class ApiClient {
            baseUrl: AppConfig.baseUrl,
            connectTimeout: const Duration(seconds: 20),
            receiveTimeout: const Duration(seconds: 20),
-           headers: {
-             'Accept': 'application/json, text/plain, version=2',
-             'Accept-Language': 'en-US,en;q=0.9,ar;q=0.8',
-           },
+           contentType: Headers.jsonContentType,
+           headers: {'Accept': 'application/json'},
          ),
        ) {
     dio.interceptors.add(ConnectivityInterceptor(networkInfo));
     dio.interceptors.add(AuthInterceptor(tokenStore));
-    dio.interceptors.add(SessionExpiredInterceptor(tokenStore));
+    dio.interceptors.add(
+      TokenRefreshInterceptor(tokenStore: tokenStore, dio: dio),
+    );
     dio.interceptors.addAll(buildNetworkLoggers(logger));
   }
 }

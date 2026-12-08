@@ -1,43 +1,81 @@
+import 'package:app_structure/features/pos/domain/entities/modifier.dart';
 import 'package:app_structure/features/pos/domain/entities/order.dart';
 import 'package:app_structure/features/pos/domain/entities/product.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+const _large = ModifierOption(
+  id: 'l',
+  nameAr: 'كبير',
+  nameEn: 'Large',
+  price: 1000,
+);
+
 const _latte = Product(
-  id: '1',
-  categoryId: 'c',
+  id: 'latte',
+  categoryId: 'hot',
   nameAr: 'لاتيه',
   nameEn: 'Latte',
-  price: 7500,
-);
-const _cake = Product(
-  id: '2',
-  categoryId: 'c',
-  nameAr: 'كيك',
-  nameEn: 'Cake',
-  price: 9500,
+  price: 6000,
+  code: 'HOT101',
 );
 
-void main() {
-  test('service 12% on subtotal, VAT 14% on subtotal + service', () {
-    final order = Order(
+Order _order(OrderType type, List<OrderLine> lines, [List<Payment>? pay]) =>
+    Order(
       id: 'o',
+      number: 1,
+      type: type,
       createdAt: DateTime(2026),
-      lines: const [
-        OrderLine(product: _latte, quantity: 2),
-        OrderLine(product: _cake, quantity: 1),
-      ],
+      lines: lines,
+      payments: pay ?? const [],
     );
 
-    expect(order.subtotal, 24500); // 245.00
-    expect(order.service, 2940); // 12% = 29.40
-    expect(order.vat, 3842); // 14% of 274.40 = 38.416 → 38.42
-    expect(order.total, 24500 + 2940 + 3842);
-    expect(order.itemCount, 3);
+void main() {
+  test('line price includes the modifier price', () {
+    const line = OrderLine(
+      id: '1',
+      product: _latte,
+      quantity: 2,
+      options: {'size': _large},
+    );
+    expect(line.unitPrice, 7000);
+    expect(line.total, 14000);
   });
 
-  test('empty order totals are zero', () {
-    final order = Order(id: 'o', createdAt: DateTime(2026), lines: const []);
-    expect(order.total, 0);
-    expect(order.isEmpty, isTrue);
+  test('takeaway has VAT only, no service', () {
+    final o = _order(OrderType.takeaway, const [
+      OrderLine(id: '1', product: _latte, quantity: 1),
+    ]);
+    expect(o.service, 0);
+    expect(o.vat, 840); // 14٪ من 60
+    expect(o.total, 6840);
+  });
+
+  test('dine-in adds service before VAT', () {
+    final o = _order(OrderType.dineIn, const [
+      OrderLine(id: '1', product: _latte, quantity: 1),
+    ]);
+    expect(o.service, 720); // 12٪
+    expect(o.vat, 941); // 14٪ من 67.20
+    expect(o.total, 6000 + 720 + 941);
+  });
+
+  test('remaining goes negative when cash covers more than the total', () {
+    final o = _order(
+      OrderType.takeaway,
+      const [OrderLine(id: '1', product: _latte, quantity: 1)],
+      const [
+        Payment(tenderId: 'card', amount: 3000),
+        Payment(tenderId: 'cash', amount: 5000),
+      ],
+    );
+    expect(o.paid, 8000);
+    expect(o.remaining, 6840 - 8000);
+  });
+
+  test('search matches Arabic, English and the code', () {
+    expect(_latte.matches('لاتيه'), isTrue);
+    expect(_latte.matches('lat'), isTrue);
+    expect(_latte.matches('hot1'), isTrue);
+    expect(_latte.matches('شاي'), isFalse);
   });
 }

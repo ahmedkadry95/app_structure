@@ -6,9 +6,5 @@ class PlaceOrderUseCase {
   final PosRepository repository;
   PlaceOrderUseCase(this.repository);
 
-  Future<Result<PlacedOrder>> call({
-    required Order order,
-    required PaymentMethod method,
-    required int tendered,
-  }) => repository.placeOrder(order: order, method: method, tendered: tendered);
+  Future<Result<PlacedOrder>> call(Order order) => repository.placeOrder(order);
 }

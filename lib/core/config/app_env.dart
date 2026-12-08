@@ -1,13 +1,23 @@
 import 'package:flutter/services.dart';
 
 enum AppEnv {
+  /// RestaurantSystem2 شغال على الماك (`api-http` على 5105) — الـ Simulator
+  /// بيوصل للـ localhost بتاع الماك على طول.
+  /// على iPad حقيقي: `--dart-define=API_URL=http://<ip-الماك>:5105/api/v1`.
   staging(
-    baseUrl: 'https://staging.qahwa-sofa.com/api',
+    baseUrl: String.fromEnvironment(
+      'API_URL',
+      defaultValue: 'http://localhost:5105/api/v1',
+    ),
     showDevTools: true,
     banner: 'تجريبي',
   ),
+  // TODO(api): عنوان سيرفر الإنتاج لسه ما اتحددش.
   production(
-    baseUrl: 'https://qahwa-sofa.com/api',
+    baseUrl: String.fromEnvironment(
+      'API_URL',
+      defaultValue: 'https://api.eesal.app/api/v1',
+    ),
     showDevTools: false,
     banner: null,
   );

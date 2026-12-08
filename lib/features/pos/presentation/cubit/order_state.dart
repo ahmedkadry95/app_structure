@@ -20,7 +20,21 @@ class OrderPaid extends OrderEvent {
 }
 
 class OrderHeld extends OrderEvent {
-  const OrderHeld();
+  final int number;
+  const OrderHeld(this.number);
+
+  @override
+  List<Object?> get props => [number];
+}
+
+/// طلب صالة من غير ترابيزة — الشاشة بتفتح اختيار الترابيزة.
+class OrderNeedsTable extends OrderEvent {
+  const OrderNeedsTable();
+}
+
+/// دليفري من غير عميل.
+class OrderNeedsCustomer extends OrderEvent {
+  const OrderNeedsCustomer();
 }
 
 class OrderPaymentFailed extends OrderEvent {
@@ -32,31 +46,50 @@ class OrderPaymentFailed extends OrderEvent {
 }
 
 class OrderState extends Equatable {
-  final Order current;
+  /// null = لسه مختارناش نوع الطلب.
+  final Order? current;
   final List<Order> held;
+
+  /// الطلبات اللي اتدفعت في الوردية دي (الأحدث الأول).
+  final List<PlacedOrder> completed;
   final bool isPaying;
+  final int nextNumber;
   final OrderEvent? event;
 
   const OrderState({
-    required this.current,
+    this.current,
     this.held = const [],
+    this.completed = const [],
     this.isPaying = false,
+    this.nextNumber = 1042,
     this.event,
   });
 
   OrderState copyWith({
     Order? current,
+    bool clearCurrent = false,
     List<Order>? held,
+    List<PlacedOrder>? completed,
     bool? isPaying,
+    int? nextNumber,
     OrderEvent? event,
   }) => OrderState(
-    current: current ?? this.current,
+    current: clearCurrent ? null : current ?? this.current,
     held: held ?? this.held,
+    completed: completed ?? this.completed,
     isPaying: isPaying ?? this.isPaying,
+    nextNumber: nextNumber ?? this.nextNumber,
     // الحدث مش بيتنقل — كل emit جديد بيمسحه إلا لو اتبعت صراحةً
     event: event,
   );
 
   @override
-  List<Object?> get props => [current, held, isPaying, event];
+  List<Object?> get props => [
+    current,
+    held,
+    completed,
+    isPaying,
+    nextNumber,
+    event,
+  ];
 }
