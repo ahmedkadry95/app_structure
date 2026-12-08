@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:app_structure/core/network/failures.dart';
 import 'package:app_structure/core/network/network_info.dart';
 import 'package:app_structure/core/network/result.dart';
@@ -7,41 +5,10 @@ import 'package:app_structure/core/network/result_extension.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// بيبني نفس الـ envelope اللي Prism بيرجعه فعلياً:
-/// `errors` بتبقى **String جواها JSON array** (double-encoded).
-Map<String, dynamic> prismErrorEnvelope({
-  required String errorCode,
-  required String errorMsg,
-  required int httpCode,
-  required String httpMessage,
-}) {
-  final String doubleEncodedErrors = jsonEncode(<Map<String, dynamic>>[
-    <String, dynamic>{
-      'date': '2026-07-22T12:58:58.767+03:00',
-      'class': 'EPrismCoreException',
-      'errorcode': errorCode,
-      'errormsg': errorMsg,
-      'httpcode': httpCode,
-      'httpmessage': httpMessage,
-      'functionname': 'session',
-      'paramvalues': null,
-    },
-  ]);
-
-  return <String, dynamic>{
-    'name': null,
-    'metatype': null,
-    'comment': null,
-    'translationid': null,
-    'errors': doubleEncodedErrors,
-    'data': <dynamic>[],
-  };
-}
-
 DioException badResponseException({
-  required Map<String, dynamic> body,
+  required Map<String, dynamic>? body,
   required int statusCode,
-  String path = '/security/login',
+  String path = '/auth/login',
 }) {
   final RequestOptions options = RequestOptions(path: path);
   return DioException(
@@ -93,7 +60,7 @@ void main() {
       () {
         const Result<int> result = Failed<int>(
           ServerFailure(
-            serverMessage: 'Authorization failed: Invalid Auth token.',
+            messageEn: 'Authorization failed: Invalid Auth token.',
             errorCode: 'Security.9',
             statusCode: 500,
           ),
@@ -147,7 +114,7 @@ void main() {
       // مش const عن قصد: الـ const بيتكانن (canonicalized) فـ identical كان
       // هينجح حتى لو الكود بنى Failure تانية بنفس القيم.
       final ServerFailure original = ServerFailure(
-        serverMessage: 'Item not found in price list.',
+        messageEn: 'Item not found in price list.',
         errorCode: 'Sales.17',
         statusCode: int.parse('500'),
       );
@@ -248,15 +215,10 @@ void main() {
 
   group('toResult() on DioException', () {
     test(
-      'badResponse with Security.2 envelope maps to InvalidCredentialsFailure',
+      '401 on login without a message maps to InvalidCredentialsFailure',
       () async {
         final DioException exception = badResponseException(
-          body: prismErrorEnvelope(
-            errorCode: 'Security.2',
-            errorMsg: 'Authorization failed: Invalid user or password.',
-            httpCode: 401,
-            httpMessage: '401 - Unauthorized',
-          ),
+          body: null,
           statusCode: 401,
         );
 
@@ -267,61 +229,52 @@ void main() {
         expect(result.isSuccess, isFalse);
         expect(result.dataOrNull, isNull);
         expect(result.failureOrNull, const InvalidCredentialsFailure());
-        expect(result.failureOrNull, isNot(isA<ServerFailure>()));
-        expect(result.failureOrNull, isNot(isA<UnexpectedFailure>()));
       },
     );
 
-    test(
-      'badResponse with Security.5 envelope maps to UnauthorizedFailure',
-      () async {
-        final DioException exception = badResponseException(
-          body: prismErrorEnvelope(
-            errorCode: 'Security.5',
-            errorMsg: 'Authorization failed: Invalid Auth token.',
-            httpCode: 403,
-            httpMessage: '403 - Forbidden',
-          ),
-          statusCode: 403,
-          path: '/security/session',
-        );
+    test('401 on an API call maps to UnauthorizedFailure', () async {
+      final DioException exception = badResponseException(
+        body: {'statusCode': 401, 'messageEn': 'Not signed in'},
+        statusCode: 401,
+        path: '/pos/menu',
+      );
 
-        final Result<String> result = await Future<String>.error(
-          exception,
-        ).toResult();
+      final Result<String> result = await Future<String>.error(
+        exception,
+      ).toResult();
 
-        expect(result.failureOrNull, const UnauthorizedFailure());
-      },
-    );
+      expect(result.failureOrNull, const UnauthorizedFailure());
+    });
 
-    test(
-      'badResponse with an unknown error code carries the server details',
-      () async {
-        final DioException exception = badResponseException(
-          body: prismErrorEnvelope(
-            errorCode: 'Sales.17',
-            errorMsg: 'Item not found in price list.',
-            httpCode: 500,
-            httpMessage: '500 - Internal Server Error',
-          ),
-          statusCode: 500,
-          path: '/sales/order',
-        );
+    test('a 400 GeneralResponse carries the server details', () async {
+      final DioException exception = badResponseException(
+        body: {
+          'status': 400,
+          'errorsAr': {
+            'NoRegister': ['مفيش وردية مفتوحة'],
+          },
+          'errorsEn': {
+            'NoRegister': ['Item not found in price list.'],
+          },
+        },
+        statusCode: 400,
+        path: '/pos/checks',
+      );
 
-        final Result<String> result = await Future<String>.error(
-          exception,
-        ).toResult();
+      final Result<String> result = await Future<String>.error(
+        exception,
+      ).toResult();
 
-        expect(
-          result.failureOrNull,
-          const ServerFailure(
-            serverMessage: 'Item not found in price list.',
-            errorCode: 'Sales.17',
-            statusCode: 500,
-          ),
-        );
-      },
-    );
+      expect(
+        result.failureOrNull,
+        const ServerFailure(
+          messageAr: 'مفيش وردية مفتوحة',
+          messageEn: 'Item not found in price list.',
+          errorCode: 'NoRegister',
+          statusCode: 400,
+        ),
+      );
+    });
 
     test(
       'OfflineException marker maps to OfflineFailure, not NetworkFailure',

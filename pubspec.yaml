@@ -1,5 +1,5 @@
 name: app_structure
-description: "A new Flutter project."
+description: "إيصال — تطبيق الكاشير (POS) للـ iPad."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -46,6 +46,8 @@ dependencies:
   equatable: ^2.1.0
   shared_preferences: ^2.5.5
   talker_flutter: ^5.1.20
+  google_fonts: ^8.0.0
+  flutter_svg: ^2.5.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -73,6 +75,9 @@ flutter:
 
   # بيولّد AppL10n من ملفات lib/l10n/*.arb
   generate: true
+
+  assets:
+    - assets/brand/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

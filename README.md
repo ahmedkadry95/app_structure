@@ -1,17 +1,118 @@
-# app_structure
+# إيصال — تطبيق الكاشير (POS) للـ iPad
 
-A new Flutter project.
+تطبيق Flutter للكاشير، مبني على هيكل [app_structure](https://github.com/ahmedkadry95/app_structure)
+(Clean Architecture + Cubit + get_it + go_router + l10n من ملفات arb).
 
-## Getting Started
+- شريط علوي: قائمة جانبية (المظهر واللغة)، الشعار، وتبويبات **نقطة البيع / الطاولات / الطلبات**.
+- متوصل بـ RestaurantSystem2: دخول بكود الشركة (بيتحفظ على الجهاز)، فتح الوردية من الـ iPad، والطلب بيتبعت للسيرفر عند "الدفع".
+- طلب جديد بيبدأ باختيار النوع: **تيك أواي / صالة / توصيل**. الصالة محتاجة ترابيزة (من ترابيزات الفرع)، والتوصيل محتاج عميل بعنوان.
+- المنيو: بحث بالاسم أو الكود، شبكة أقسام (اسم عربي + إنجليزي + عدد الأصناف)، وبعدين أصناف القسم.
+- تفاصيل الصنف مكان المنيو: الكمية، الإضافات (حرارة، لبن، حجم…)، ملاحظات التحضير، حفظ بالسعر / إلغاء / حذف.
+- العميل: بحث بالاسم أو الموبايل، وإضافة عميل جديد على خطوتين (+20، عيد ميلاد، ذكرى، عنوان، ملاحظات).
+- الدفع: ملخص الطلب، الإجمالي / المدفوع / المتبقي، تقسيم على أكتر من طريقة (كاش، كارت، ميزة، إنستاباي، محفظة)، كيباد ومبالغ سريعة. الكاش بس اللي بيرجّع باقي.
+- تعليق الطلب ورجوعه من تبويب الطلبات، ومعاه الطلبات المدفوعة في الوردية.
+- تبويب الترابيزات: ترابيزات الفرع بالمناطق (فاضية / مشغولة / محجوزة) — اختيار ترابيزة بيفتح طلب صالة عليها.
+- شاشة كود الشركة (مرة واحدة على الجهاز)، ثم شاشة دخول مقسومة (لوحة البراند + الفورم): اسم المستخدم + كلمة المرور، وتغيير كلمة المرور المؤقتة.
+- عربي أولاً (RTL) مع الإنجليزي، ونهار هادي / ليل هادي بألوان البراند.
+- بيتأقلم مع كل مقاسات الـ iPad: من عرض 1000 وأكتر المنيو والفاتورة جنب بعض، وأقل من كده الفاتورة تحت المنيو.
 
-This project is a starting point for a Flutter application.
+## التشغيل
 
-A few resources to get you started if this is your first Flutter project:
+المطلوب: Flutter 3.47+ وXcode وسيميوليتور iPad.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1. نزّل الباكدجات:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+   ```bash
+   flutter pub get
+   ```
+
+2. افتح سيميوليتور iPad (أي مقاس):
+
+   ```bash
+   open -a Simulator
+   ```
+
+3. شغّل RestaurantSystem2 (الـ API على `http://localhost:5105`، بروفايل `api-http`).
+
+4. شغّل التطبيق — لازم `--flavor` زي ما الهيكل الأصلي بيطلب:
+
+   ```bash
+   flutter run --flavor staging
+   ```
+
+   على iPad حقيقي (مش السيميوليتور) الـ localhost مش هيوصل للماك — حط عنوان الماك:
+
+   ```bash
+   flutter run --flavor staging --dart-define=API_URL=http://192.168.1.10:5105/api/v1
+   ```
+
+   من غير سيرفر خالص (بيانات وهمية للعرض):
+
+   ```bash
+   flutter run --flavor staging --dart-define=USE_MOCK=true
+   ```
+
+5. الاختبارات:
+
+   ```bash
+   flutter test
+   ```
+
+> أول build للـ iOS بياخد وقت (CocoaPods + Xcode). الخطوط (Alexandria و IBM Plex Sans Arabic)
+> بتتحمّل أول مرة من Google Fonts عن طريق باكدج `google_fonts`. للكاشير اللي ممكن يشتغل من غير نت،
+> حط ملفات الخطوط في `assets/fonts/` وسجّلها في `pubspec.yaml` — `google_fonts` هيستخدمها من غير تحميل.
+
+## اللوجين والوردية
+
+1. أول مرة على الجهاز: شاشة **كود الشركة** — السيرفر بيأكد إن الكود موجود (`GET /auth/company/{code}`)، والكود واسم الشركة بيتحفظوا. بعد كده الكاشير بيكتب اسم المستخدم وكلمة المرور بس (`POST /auth/login`)، وزرار **تغيير الكود** في شاشة الدخول بيرجع لأول شاشة.
+   لو دخل بكلمة مرور مؤقتة (موظف جديد) بتظهر شاشة **غيّر كلمة المرور** قبل نقطة البيع (`POST /auth/change-password`).
+2. التوكن (access + refresh) في الـ Keychain. لما السيرفر يرد 401 التطبيق بيجدد التوكن لوحده مرة ويعيد الطلب؛ لو التجديد فشل بيرجع لشاشة الدخول.
+3. لو مفيش وردية مفتوحة على الفرع، مكان المنيو بتظهر **افتح الوردية**: يختار الجهاز ويكتب العهدة (`POST /shifts`).
+   المستخدم محتاج صلاحية فتح وردية.
+
+مع `USE_MOCK=true` مفيش لوجين (ممكن ترجّعه بـ `--dart-define=REQUIRE_LOGIN=true`).
+
+## فين الحاجات
+
+| الحاجة | المكان |
+|---|---|
+| اسم المنتج (مكان واحد) | `lib/core/config/app_brand.dart` |
+| ألوان البراند | `lib/core/theme/brand_colors.dart` |
+| الثيم والخطوط | `lib/core/theme/app_theme.dart` |
+| نهار/ليل | `lib/core/theme/theme_cubit.dart` |
+| النصوص عربي/إنجليزي | `lib/l10n/app_ar.arb` و `lib/l10n/app_en.arb` |
+| شاشة الكاشير (التبويبات والتنقل) | `lib/features/pos/presentation/pages/pos_screen.dart` |
+| المنيو / تفاصيل الصنف / الفاتورة | `presentation/widgets/menu_browser.dart` · `line_editor.dart` · `order_panel.dart` |
+| الدفع / العملاء / الطلبات | `presentation/widgets/payment_view.dart` · `customer_dialogs.dart` · `orders_tab.dart` |
+| منطق الطلب (نوع، إضافات، دفعات) | `lib/features/pos/presentation/cubit/order_cubit.dart` |
+| حساب الفاتورة (خدمة/ضريبة) | `lib/features/pos/domain/entities/order.dart` |
+| ريكوستات السيرفر | `lib/features/pos/data/datasources/pos_remote_data_source.dart` |
+| ردود السيرفر → entities | `lib/features/pos/data/models/remote_models.dart` |
+| تسلسل الطلب والدفع على السيرفر | `lib/features/pos/data/repositories/remote_pos_repository.dart` |
+| فتح الوردية / الترابيزات | `presentation/widgets/open_shift_view.dart` · `floor_view.dart` |
+| اللوجين والتوكن والأخطاء | `lib/features/auth/` · `lib/core/network/` |
+| البيانات الوهمية | `lib/features/pos/data/datasources/mock_pos_data_source.dart` |
+
+الفلوس كلها بالقرش (`int`) عشان مفيش أخطاء تقريب (السيرفر بيبعت جنيه decimal وبيتحول في `remote_models.dart`).
+الخدمة والضريبة بيحسبهم السيرفر (`TicketCalculator`) من إعدادات الفرع؛ قبل "الدفع" الفاتورة بتعرض المجموع بس.
+النسب المحلية (12٪ / 14٪) للبيانات الوهمية بس.
+
+## إزاي الطلب بيمشي على السيرفر
+
+الطلب بيتبني على الجهاز (سريع ومن غير شبكة)، وبعدين:
+
+1. **الدفع** → `checkout`: يفتح check (`POST /pos/checks`، على الترابيزة لو صالة)، يحدّث النوع والعميل والعنوان
+   ورسوم التوصيل (`PUT /pos/checks/{id}`)، ويضيف السطور بإضافاتها (`POST …/lines`). السيرفر بيرجّع الإجمالي الحقيقي.
+2. لو الكاشير رجع عدّل، "الدفع" تاني بيلغي السطور القديمة (بسبب الإلغاء من المنيو) ويبعت الجديدة على نفس الـ check.
+3. **إتمام الطلب** → `pay/open` (وده اللي بيبعت للمطبخ)، يشيل أي دفعات من محاولة سابقة، يسجل الدفعات
+   (كارت: الشبكة ورقم العملية لو طريقة الدفع محتاجاهم)، والسيرفر بيقفل الطلب ويطلع رقم فاتورة.
+4. طلب اتبعت ومادفعش واتمسح من المعلّق → بيتلغي على السيرفر.
+
+كل رد من السيرفر فيه `rowVersion` جديد بيتبعت مع اللي بعده؛ لو حد تاني عدّل نفس الطلب بيظهر "حمّله تاني" (409).
+
+### حاجات لسه مش متعملة
+
+- التعليق (hold) محلي على الجهاز — الطلب اللي اتبعت بيفضل مفتوح على السيرفر لحد ما يتدفع أو يتمسح.
+- مجموعات الإضافات بتتعرض اختيار واحد (حتى لو السيرفر بيسمح بأكتر من واحد)، والأصناف المركّبة (combo) مش مدعومة.
+- إقفال الوردية والحركات النقدية من الويب لسه.
+- عنوان سيرفر الإنتاج لسه ما اتحددش (`app_env.dart`).

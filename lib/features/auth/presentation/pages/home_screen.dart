@@ -62,6 +62,7 @@ class _SessionDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Localizations.localeOf(context).languageCode;
     return ListView(
       padding: const EdgeInsets.all(AppTheme.spacingMd),
       children: [
@@ -74,16 +75,17 @@ class _SessionDetails extends StatelessWidget {
                 CircleAvatar(
                   radius: 26,
                   child: Text(
-                    session.employeeName.isEmpty
-                        ? '?'
-                        : session.employeeName.characters.first,
+                    session.displayName(lang).characters.firstOrNull ?? '?',
                   ),
                 ),
                 const SizedBox(width: AppTheme.spacingMd),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text(context.l10n.test), Text(session.username)],
+                    children: [
+                      Text(session.displayName(lang)),
+                      Text(session.userName),
+                    ],
                   ),
                 ),
               ],
@@ -93,11 +95,12 @@ class _SessionDetails extends StatelessWidget {
         const SizedBox(height: AppTheme.spacingMd),
         _InfoTile(
           label: context.l10n.homeCompany,
-          value: session.subsidiaryName,
+          value: session.companyName(lang),
         ),
-        _InfoTile(label: context.l10n.homeBranch, value: session.storeName),
-        _InfoTile(label: context.l10n.homeCurrency, value: session.currency),
-        _InfoTile(label: context.l10n.homeSessionId, value: session.sid),
+        _InfoTile(
+          label: context.l10n.homeBranch,
+          value: session.branchName(lang),
+        ),
       ],
     );
   }
